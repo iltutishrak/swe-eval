@@ -1,0 +1,39 @@
+{
+  "model": "claude-opus-4-8",
+  "resolved": 0,
+  "total": 2,
+  "results": [
+    {
+      "instance_id": "psf__requests-6028",
+      "repo": "psf/requests",
+      "model": "claude-opus-4-8",
+      "baseline_red": true,
+      "target_files": [
+        "requests/utils.py"
+      ],
+      "files_applied": [],
+      "fail_to_pass": "0/2",
+      "pass_to_pass_samefile": "0/0",
+      "resolved": false,
+      "fail_tail": "2 failed in 0.04s",
+      "pass_tail": "(no match in any of [<DoctestModule test_utils.py>, <Module test_utils.py>])",
+      "model_output_chars": 22031
+    },
+    {
+      "instance_id": "psf__requests-5414",
+      "repo": "psf/requests",
+      "model": "claude-opus-4-8",
+      "baseline_red": true,
+      "target_files": [
+        "requests/models.py"
+      ],
+      "files_applied": [],
+      "fail_to_pass": "0/1",
+      "pass_to_pass_samefile": "0/0",
+      "resolved": false,
+      "fail_tail": "1 failed in 0.10s",
+      "pass_tail": "(no match in any of [<DoctestModule test_requests.py>, <Class TestRequests>])",
+      "model_output_chars": 23333
+    }
+  ]
+}

@@ -117,3 +117,48 @@ discriminating eval for this model class has to move off that axis:
 That is a more honest and more useful conclusion than a hand-tuned task set that
 manufactures a spread. The number that is worth reporting is the one from an eval
 that measures something the model can actually fail at.
+
+## Run 4: a real SWE-bench Verified slice, no Docker (`swebench_slice.py`)
+
+Runs 1 through 3 are synthetic tasks, which is why they saturate. This run moves
+to the real benchmark: actual instances from SWE-bench Verified
+(princeton-nlp/SWE-bench_Verified). The official harness grades each instance in a
+per-instance Docker image; this machine has no Docker, so this is a faithful LOCAL
+slice instead of a faked full run. Per instance the loop is SWE-bench's own: clone
+the repo at the real `base_commit`, install it in an isolated venv, apply the
+instance's real `test_patch`, confirm the FAIL_TO_PASS tests start RED, ask Claude
+for a fix, apply it, and re-run the instance's real FAIL_TO_PASS tests. Resolved
+iff every FAIL_TO_PASS test passes (and same-file PASS_TO_PASS stays green).
+
+| Instance            | baseline RED | result      | FAIL_TO_PASS after fix |
+| ------------------- | ------------ | ----------- | ---------------------- |
+| psf__requests-5414  | yes          | RESOLVED    | 1/1 pass               |
+| psf__requests-6028  | yes          | unresolved  | 0/2 pass               |
+
+**pass@1 = 1/2 on this slice, claude-opus-4-8.** Transcript: `runs/swebv_001.json`
+(holds the prompt, raw model output, extracted patch, and pytest tail per instance).
+
+Reading it honestly:
+- **This is the real benchmark, graded by real tests.** Both instances reproduced
+  their baseline-RED failure before any fix, so the bugs are genuine and the grader
+  is running the actual SWE-bench tests, not a stand-in.
+- **5414 resolved.** Opus produced a patch to `requests/models.py` that makes the
+  instance's real failing test pass.
+- **6028 is a genuine miss, and a specific one.** Opus correctly switched
+  `prepend_scheme_if_needed` to `parse_url` and handled the netloc/path swap, but
+  dropped the userinfo (`user:pass@`) from the netloc. The gold patch's entire fix
+  is the one block Opus omitted: `if auth: netloc = '@'.join([auth, netloc])`. So
+  the failure is a subtle edge-case omission, not a wrong approach. The eval
+  discriminated (one resolve, one real miss) rather than saturating.
+
+### Honest scope (stated, not hidden)
+- **Slice, not the full 500.** Only repos that install cleanly without Docker; this
+  run is psf/requests. The official harness covers all repos via per-instance images.
+- **Localization is provided.** The model is given the file(s) the gold patch
+  touches and asked to fix them, so this measures fix-given-the-file, not
+  SWE-bench's full find-and-fix. The fix itself is the model's; the grading is the
+  real test suite.
+- **Small N.** Two instances is a spike, not a rate. The value here is that the
+  end-to-end real-benchmark loop works locally and discriminates; the next step is
+  widening the instance set (more requests instances, then more pure-Python repos)
+  to turn 1/2 into a number with a denominator worth quoting.
