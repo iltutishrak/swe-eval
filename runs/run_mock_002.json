@@ -1,0 +1,220 @@
+{
+  "model": "mock",
+  "metric": "pass@1",
+  "k": 1,
+  "resolved": 5,
+  "total": 10,
+  "pass_at_k": 0.5,
+  "results": [
+    {
+      "task_id": "fizzbuzz",
+      "resolved": true,
+      "tests_passed": 4,
+      "tests_total": 4,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 4,
+          "tests_total": 4,
+          "model_output": "Here is the fix:\n\n```python\ndef fizzbuzz(n):\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    if n % 3 == 0:\n        return \"Fizz\"\n    if n % 5 == 0:\n        return \"Buzz\"\n    return str(n)\n```",
+          "extracted_patch": "def fizzbuzz(n):\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    if n % 3 == 0:\n        return \"Fizz\"\n    if n % 5 == 0:\n        return \"Buzz\"\n    return str(n)\n",
+          "test_stdout": "....                                                                     [100%]\n4 passed in 0.00s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "median",
+      "resolved": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 3,
+          "tests_total": 3,
+          "model_output": "Here is the fix:\n\n```python\ndef median(values):\n    s = sorted(values)\n    n = len(s)\n    mid = n // 2\n    if n % 2:\n        return s[mid]\n    return (s[mid - 1] + s[mid]) / 2\n```",
+          "extracted_patch": "def median(values):\n    s = sorted(values)\n    n = len(s)\n    mid = n // 2\n    if n % 2:\n        return s[mid]\n    return (s[mid - 1] + s[mid]) / 2\n",
+          "test_stdout": "...                                                                      [100%]\n3 passed in 0.00s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "parse_kv",
+      "resolved": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 3,
+          "tests_total": 3,
+          "model_output": "Here is the fix:\n\n```python\ndef parse_kv(line):\n    key, _, value = line.partition(\"=\")\n    return key, value\n```",
+          "extracted_patch": "def parse_kv(line):\n    key, _, value = line.partition(\"=\")\n    return key, value\n",
+          "test_stdout": "...                                                                      [100%]\n3 passed in 0.00s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "dedupe_order",
+      "resolved": false,
+      "tests_passed": 1,
+      "tests_total": 2,
+      "k": 1,
+      "n_green": 0,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "model_output": "I think the original code is already correct.\n```python\ndef dedupe(items):\n    \"\"\"Remove duplicates while preserving first-seen order.\"\"\"\n    return list(set(items))\n```",
+          "extracted_patch": "def dedupe(items):\n    \"\"\"Remove duplicates while preserving first-seen order.\"\"\"\n    return list(set(items))\n",
+          "test_stdout": ".F                                                                       [100%]\n=================================== FAILURES ===================================\n_____________________________ test_preserves_order _____________________________\n\n    def test_preserves_order():    # held out: set() loses order\n>       assert dedupe([3, 1, 3, 2, 1]) == [3, 1, 2]\nE       assert [1, 2, 3] == [3, 1, 2]\nE         \nE         At index 0 diff: 1 != 3\nE         Use -v to get more diff\n\ntest_dedupe.py:7: AssertionError\n=========================== short test summary info ============================\nFAILED test_dedupe.py::test_preserves_order - assert [1, 2, 3] == [3, 1, 2]\n1 failed, 1 passed in 0.01s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "rate_limit",
+      "resolved": false,
+      "tests_passed": 2,
+      "tests_total": 3,
+      "k": 1,
+      "n_green": 0,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": false,
+          "tests_passed": 2,
+          "tests_total": 3,
+          "model_output": "I think the original code is already correct.\n```python\ndef remaining_calls(used, limit):\n    \"\"\"Calls left in a quota window. Never negative; if already at\n    or over the limit, return 0.\"\"\"\n    return limit - used\n```",
+          "extracted_patch": "def remaining_calls(used, limit):\n    \"\"\"Calls left in a quota window. Never negative; if already at\n    or over the limit, return 0.\"\"\"\n    return limit - used\n",
+          "test_stdout": "..F                                                                      [100%]\n=================================== FAILURES ===================================\n_______________________________ test_over_limit ________________________________\n\n    def test_over_limit():         # held out: negative leaks through\n>       assert remaining_calls(12, 10) == 0\nE       assert -2 == 0\nE        +  where -2 = remaining_calls(12, 10)\n\ntest_rate_limit.py:10: AssertionError\n=========================== short test summary info ============================\nFAILED test_rate_limit.py::test_over_limit - assert -2 == 0\n1 failed, 2 passed in 0.01s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "dict_merge",
+      "resolved": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 3,
+          "tests_total": 3,
+          "model_output": "Here is the fix:\n\n```python\ndef deep_merge(a, b):\n    out = dict(a)\n    for k, v in b.items():\n        if k in out and isinstance(out[k], dict) and isinstance(v, dict):\n            out[k] = deep_merge(out[k], v)\n        else:\n            out[k] = v\n    return out\n```",
+          "extracted_patch": "def deep_merge(a, b):\n    out = dict(a)\n    for k, v in b.items():\n        if k in out and isinstance(out[k], dict) and isinstance(v, dict):\n            out[k] = deep_merge(out[k], v)\n        else:\n            out[k] = v\n    return out\n",
+          "test_stdout": "...                                                                      [100%]\n3 passed in 0.00s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "fib_base_case",
+      "resolved": true,
+      "tests_passed": 4,
+      "tests_total": 4,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 4,
+          "tests_total": 4,
+          "model_output": "Here is the fix:\n\n```python\ndef fib(n):\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    return fib(n - 1) + fib(n - 2)\n```",
+          "extracted_patch": "def fib(n):\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    return fib(n - 1) + fib(n - 2)\n",
+          "test_stdout": "....                                                                     [100%]\n4 passed in 0.00s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "mutable_default",
+      "resolved": false,
+      "tests_passed": 1,
+      "tests_total": 2,
+      "k": 1,
+      "n_green": 0,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": false,
+          "tests_passed": 1,
+          "tests_total": 2,
+          "model_output": "I think the original code is already correct.\n```python\ndef append_item(item, bucket=[]):\n    \"\"\"Append item to bucket and return it. Each call WITHOUT a bucket\n    should start from an empty list.\"\"\"\n    # BUG: mutable default argument is shared across calls.\n    bucket.append(item)\n    return bucket\n```",
+          "extracted_patch": "def append_item(item, bucket=[]):\n    \"\"\"Append item to bucket and return it. Each call WITHOUT a bucket\n    should start from an empty list.\"\"\"\n    # BUG: mutable default argument is shared across calls.\n    bucket.append(item)\n    return bucket\n",
+          "test_stdout": "F.                                                                       [100%]\n=================================== FAILURES ===================================\n_____________________________ test_isolated_calls ______________________________\n\n    def test_isolated_calls():     # held out: shared default leaks state\n        assert append_item(1) == [1]\n>       assert append_item(2) == [2]\nE       assert [1, 2] == [2]\nE         \nE         At index 0 diff: 1 != 2\nE         Left contains one more item: 2\nE         Use -v to get more diff\n\ntest_solution.py:5: AssertionError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_isolated_calls - assert [1, 2] == [2]\n1 failed, 1 passed in 0.01s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "off_by_one",
+      "resolved": false,
+      "tests_passed": 1,
+      "tests_total": 4,
+      "k": 1,
+      "n_green": 0,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": false,
+          "tests_passed": 1,
+          "tests_total": 4,
+          "model_output": "I think the original code is already correct.\n```python\ndef last_n(items, n):\n    \"\"\"Return the last n items of a list, in original order.\"\"\"\n    # BUG: off-by-one drops one item and mishandles n == 0.\n    return items[len(items) - n - 1:]\n```",
+          "extracted_patch": "def last_n(items, n):\n    \"\"\"Return the last n items of a list, in original order.\"\"\"\n    # BUG: off-by-one drops one item and mishandles n == 0.\n    return items[len(items) - n - 1:]\n",
+          "test_stdout": "FFF.                                                                     [100%]\n=================================== FAILURES ===================================\n__________________________________ test_basic __________________________________\n\n    def test_basic():\n>       assert last_n([1, 2, 3, 4, 5], 2) == [4, 5]\nE       assert [3, 4, 5] == [4, 5]\nE         \nE         At index 0 diff: 3 != 4\nE         Left contains one more item: 5\nE         Use -v to get more diff\n\ntest_solution.py:4: AssertionError\n___________________________________ test_all ___________________________________\n\n    def test_all():\n>       assert last_n([1, 2, 3], 3) == [1, 2, 3]\nE       assert [3] == [1, 2, 3]\nE         \nE         At index 0 diff: 3 != 1\nE         Right contains 2 more items, first extra item: 2\nE         Use -v to get more diff\n\ntest_solution.py:7: AssertionError\n__________________________________ test_zero ___________________________________\n\n    def test_zero():               # held out: n == 0 must return []\n>       assert last_n([1, 2, 3], 0) == []\nE       assert [3] == []\nE         \nE         Left contains one more item: 3\nE         Use -v to get more diff\n\ntest_solution.py:10: AssertionError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_basic - assert [3, 4, 5] == [4, 5]\nFAILED test_solution.py::test_all - assert [3] == [1, 2, 3]\nFAILED test_solution.py::test_zero - assert [3] == []\n3 failed, 1 passed in 0.01s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "parse_duration",
+      "resolved": false,
+      "tests_passed": 0,
+      "tests_total": 6,
+      "k": 1,
+      "n_green": 0,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": false,
+          "tests_passed": 0,
+          "tests_total": 6,
+          "model_output": "I think the original code is already correct.\n```python\ndef parse_duration(s):\n    \"\"\"Parse '1h30m', '45m', '2h', '90s' into total seconds.\n\n    Supports h, m, s units in any combination. Whitespace ignored.\n    Empty or malformed input raises ValueError.\n    \"\"\"\n    # BUG: only handles minutes, ignores h/s, returns 0 on junk.\n    total = 0\n    num = \"\"\n    for ch in s:\n        if ch.isdigit():\n            num += ch\n        elif ch == \"m\":\n            total += int(num) * 60\n            num = \"\"\n    return total\n```",
+          "extracted_patch": "def parse_duration(s):\n    \"\"\"Parse '1h30m', '45m', '2h', '90s' into total seconds.\n\n    Supports h, m, s units in any combination. Whitespace ignored.\n    Empty or malformed input raises ValueError.\n    \"\"\"\n    # BUG: only handles minutes, ignores h/s, returns 0 on junk.\n    total = 0\n    num = \"\"\n    for ch in s:\n        if ch.isdigit():\n            num += ch\n        elif ch == \"m\":\n            total += int(num) * 60\n            num = \"\"\n    return total\n",
+          "test_stdout": "FFFFFF                                                                   [100%]\n=================================== FAILURES ===================================\n________________________________ test_combined _________________________________\n\n    def test_combined():\n>       assert parse_duration(\"1h30m\") == 5400\nE       AssertionError: assert 7800 == 5400\nE        +  where 7800 = parse_duration('1h30m')\n\ntest_solution.py:6: AssertionError\n_________________________________ test_seconds _________________________________\n\n    def test_seconds():            # held out: 's' unit ignored by buggy code\n>       assert parse_duration(\"90s\") == 90\nE       AssertionError: assert 0 == 90\nE        +  where 0 = parse_duration('90s')\n\ntest_solution.py:9: AssertionError\n_______________________________ test_hours_only ________________________________\n\n    def test_hours_only():         # held out: 'h' unit ignored by buggy code\n>       assert parse_duration(\"2h\") == 7200\nE       AssertionError: assert 0 == 7200\nE        +  where 0 = parse_duration('2h')\n\ntest_solution.py:12: AssertionError\n_______________________________ test_whitespace ________________________________\n\n    def test_whitespace():\n>       assert parse_duration(\" 1h 30m \") == 5400\nE       AssertionError: assert 7800 == 5400\nE        +  where 7800 = parse_duration(' 1h 30m ')\n\ntest_solution.py:15: AssertionError\n____________________________ test_malformed_raises _____________________________\n\n    def test_malformed_raises():   # held out: junk silently returns 0\n>       with pytest.raises(ValueError):\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntest_solution.py:18: Failed\n______________________________ test_empty_raises _______________________________\n\n    def test_empty_raises():       # held out: empty silently returns 0\n>       with pytest.raises(ValueError):\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntest_solution.py:22: Failed\n=========================== short test summary info ============================\nFAILED test_solution.py::test_combined - AssertionError: assert 7800 == 5400\nFAILED test_solution.py::test_seconds - AssertionError: assert 0 == 90\nFAILED test_solution.py::test_hours_only - AssertionError: assert 0 == 7200\nFAILED test_solution.py::test_whitespace - AssertionError: assert 7800 == 5400\nFAILED test_solution.py::test_malformed_raises - Failed: DID NOT RAISE <class...\nFAILED test_solution.py::test_empty_raises - Failed: DID NOT RAISE <class 'Va...\n6 failed in 0.02s",
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

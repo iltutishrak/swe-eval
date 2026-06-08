@@ -1,0 +1,49 @@
+{
+  "model": "mock",
+  "metric": "pass@3",
+  "k": 3,
+  "resolved": 0,
+  "total": 1,
+  "pass_at_k": 0.0,
+  "results": [
+    {
+      "task_id": "off_by_one",
+      "resolved": false,
+      "tests_passed": 1,
+      "tests_total": 4,
+      "k": 3,
+      "n_green": 0,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": false,
+          "tests_passed": 1,
+          "tests_total": 4,
+          "model_output": "I think the original code is already correct.\n```python\ndef last_n(items, n):\n    \"\"\"Return the last n items of a list, in original order.\"\"\"\n    # BUG: off-by-one drops one item and mishandles n == 0.\n    return items[len(items) - n - 1:]\n```",
+          "extracted_patch": "def last_n(items, n):\n    \"\"\"Return the last n items of a list, in original order.\"\"\"\n    # BUG: off-by-one drops one item and mishandles n == 0.\n    return items[len(items) - n - 1:]\n",
+          "test_stdout": "FFF.                                                                     [100%]\n=================================== FAILURES ===================================\n__________________________________ test_basic __________________________________\n\n    def test_basic():\n>       assert last_n([1, 2, 3, 4, 5], 2) == [4, 5]\nE       assert [3, 4, 5] == [4, 5]\nE         \nE         At index 0 diff: 3 != 4\nE         Left contains one more item: 5\nE         Use -v to get more diff\n\ntest_solution.py:4: AssertionError\n___________________________________ test_all ___________________________________\n\n    def test_all():\n>       assert last_n([1, 2, 3], 3) == [1, 2, 3]\nE       assert [3] == [1, 2, 3]\nE         \nE         At index 0 diff: 3 != 1\nE         Right contains 2 more items, first extra item: 2\nE         Use -v to get more diff\n\ntest_solution.py:7: AssertionError\n__________________________________ test_zero ___________________________________\n\n    def test_zero():               # held out: n == 0 must return []\n>       assert last_n([1, 2, 3], 0) == []\nE       assert [3] == []\nE         \nE         Left contains one more item: 3\nE         Use -v to get more diff\n\ntest_solution.py:10: AssertionError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_basic - assert [3, 4, 5] == [4, 5]\nFAILED test_solution.py::test_all - assert [3] == [1, 2, 3]\nFAILED test_solution.py::test_zero - assert [3] == []\n3 failed, 1 passed in 0.01s",
+          "error": ""
+        },
+        {
+          "resolved": false,
+          "tests_passed": 1,
+          "tests_total": 4,
+          "model_output": "I think the original code is already correct.\n```python\ndef last_n(items, n):\n    \"\"\"Return the last n items of a list, in original order.\"\"\"\n    # BUG: off-by-one drops one item and mishandles n == 0.\n    return items[len(items) - n - 1:]\n```",
+          "extracted_patch": "def last_n(items, n):\n    \"\"\"Return the last n items of a list, in original order.\"\"\"\n    # BUG: off-by-one drops one item and mishandles n == 0.\n    return items[len(items) - n - 1:]\n",
+          "test_stdout": "FFF.                                                                     [100%]\n=================================== FAILURES ===================================\n__________________________________ test_basic __________________________________\n\n    def test_basic():\n>       assert last_n([1, 2, 3, 4, 5], 2) == [4, 5]\nE       assert [3, 4, 5] == [4, 5]\nE         \nE         At index 0 diff: 3 != 4\nE         Left contains one more item: 5\nE         Use -v to get more diff\n\ntest_solution.py:4: AssertionError\n___________________________________ test_all ___________________________________\n\n    def test_all():\n>       assert last_n([1, 2, 3], 3) == [1, 2, 3]\nE       assert [3] == [1, 2, 3]\nE         \nE         At index 0 diff: 3 != 1\nE         Right contains 2 more items, first extra item: 2\nE         Use -v to get more diff\n\ntest_solution.py:7: AssertionError\n__________________________________ test_zero ___________________________________\n\n    def test_zero():               # held out: n == 0 must return []\n>       assert last_n([1, 2, 3], 0) == []\nE       assert [3] == []\nE         \nE         Left contains one more item: 3\nE         Use -v to get more diff\n\ntest_solution.py:10: AssertionError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_basic - assert [3, 4, 5] == [4, 5]\nFAILED test_solution.py::test_all - assert [3] == [1, 2, 3]\nFAILED test_solution.py::test_zero - assert [3] == []\n3 failed, 1 passed in 0.02s",
+          "error": ""
+        },
+        {
+          "resolved": false,
+          "tests_passed": 1,
+          "tests_total": 4,
+          "model_output": "I think the original code is already correct.\n```python\ndef last_n(items, n):\n    \"\"\"Return the last n items of a list, in original order.\"\"\"\n    # BUG: off-by-one drops one item and mishandles n == 0.\n    return items[len(items) - n - 1:]\n```",
+          "extracted_patch": "def last_n(items, n):\n    \"\"\"Return the last n items of a list, in original order.\"\"\"\n    # BUG: off-by-one drops one item and mishandles n == 0.\n    return items[len(items) - n - 1:]\n",
+          "test_stdout": "FFF.                                                                     [100%]\n=================================== FAILURES ===================================\n__________________________________ test_basic __________________________________\n\n    def test_basic():\n>       assert last_n([1, 2, 3, 4, 5], 2) == [4, 5]\nE       assert [3, 4, 5] == [4, 5]\nE         \nE         At index 0 diff: 3 != 4\nE         Left contains one more item: 5\nE         Use -v to get more diff\n\ntest_solution.py:4: AssertionError\n___________________________________ test_all ___________________________________\n\n    def test_all():\n>       assert last_n([1, 2, 3], 3) == [1, 2, 3]\nE       assert [3] == [1, 2, 3]\nE         \nE         At index 0 diff: 3 != 1\nE         Right contains 2 more items, first extra item: 2\nE         Use -v to get more diff\n\ntest_solution.py:7: AssertionError\n__________________________________ test_zero ___________________________________\n\n    def test_zero():               # held out: n == 0 must return []\n>       assert last_n([1, 2, 3], 0) == []\nE       assert [3] == []\nE         \nE         Left contains one more item: 3\nE         Use -v to get more diff\n\ntest_solution.py:10: AssertionError\n=========================== short test summary info ============================\nFAILED test_solution.py::test_basic - assert [3, 4, 5] == [4, 5]\nFAILED test_solution.py::test_all - assert [3] == [1, 2, 3]\nFAILED test_solution.py::test_zero - assert [3] == []\n3 failed, 1 passed in 0.02s",
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

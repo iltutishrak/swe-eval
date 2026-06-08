@@ -1,0 +1,115 @@
+{
+  "model": "mock",
+  "metric": "pass@1",
+  "k": 1,
+  "resolved": 0,
+  "total": 5,
+  "pass_at_k": 0.0,
+  "results": [
+    {
+      "task_id": "lru_eviction",
+      "resolved": false,
+      "tests_passed": 1,
+      "tests_total": 3,
+      "k": 1,
+      "n_green": 0,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": false,
+          "tests_passed": 1,
+          "tests_total": 3,
+          "model_output": "I think the original code is already correct.\n```python\nclass LRUCache:\n    \"\"\"Fixed-capacity cache. get(key) returns the value or -1.\n    put(key, value) inserts or updates. When inserting a new key\n    over capacity, evict the LEAST RECENTLY USED entry, where both\n    get and put count as a use.\"\"\"\n\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.store = {}\n        self.order = []   # most-recent at the end\n\n    def get(self, key):\n        return self.store.get(key, -1)\n\n    def put(self, key, value):\n        if key not in self.store and len(self.store) >= self.capacity:\n            evict = self.order.pop(0)\n            del self.store[evict]\n        if key not in self.store:\n            self.order.append(key)\n        self.store[key] = value\n```",
+          "extracted_patch": "class LRUCache:\n    \"\"\"Fixed-capacity cache. get(key) returns the value or -1.\n    put(key, value) inserts or updates. When inserting a new key\n    over capacity, evict the LEAST RECENTLY USED entry, where both\n    get and put count as a use.\"\"\"\n\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.store = {}\n        self.order = []   # most-recent at the end\n\n    def get(self, key):\n        return self.store.get(key, -1)\n\n    def put(self, key, value):\n        if key not in self.store and len(self.store) >= self.capacity:\n            evict = self.order.pop(0)\n            del self.store[evict]\n        if key not in self.store:\n            self.order.append(key)\n        self.store[key] = value\n",
+          "test_stdout": ".FF                                                                      [100%]\n=================================== FAILURES ===================================\n___________________________ test_evicts_lru_not_fifo ___________________________\n\n    def test_evicts_lru_not_fifo():   # held out: a read must refresh recency\n        c = LRUCache(2)\n        c.put(\"a\", 1); c.put(\"b\", 2)\n        c.get(\"a\")            # \"a\" is now most-recently used\n        c.put(\"c\", 3)         # must evict \"b\", the least recently used\n>       assert c.get(\"a\") == 1\nE       AssertionError: assert -1 == 1\nE        +  where -1 = get('a')\nE        +    where get = <lru.LRUCache object at 0x1061b52e0>.get\n\ntest_lru.py:13: AssertionError\n________________________ test_update_refreshes_recency _________________________\n\n    def test_update_refreshes_recency():   # held out: a put on an existing key is a use\n        c = LRUCache(2)\n        c.put(\"a\", 1); c.put(\"b\", 2)\n        c.put(\"a\", 9)         # \"a\" used again\n        c.put(\"c\", 3)         # must evict \"b\"\n>       assert c.get(\"a\") == 9\nE       AssertionError: assert -1 == 9\nE        +  where -1 = get('a')\nE        +    where get = <lru.LRUCache object at 0x1061b51c0>.get\n\ntest_lru.py:22: AssertionError\n=========================== short test summary info ============================\nFAILED test_lru.py::test_evicts_lru_not_fifo - AssertionError: assert -1 == 1\nFAILED test_lru.py::test_update_refreshes_recency - AssertionError: assert -1...\n2 failed, 1 passed in 0.02s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "merge_intervals",
+      "resolved": false,
+      "tests_passed": 2,
+      "tests_total": 4,
+      "k": 1,
+      "n_green": 0,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": false,
+          "tests_passed": 2,
+          "tests_total": 4,
+          "model_output": "I think the original code is already correct.\n```python\ndef merge(intervals):\n    \"\"\"Merge overlapping intervals. Input is a list of [start, end].\n    Return the merged list sorted by start. Touching intervals such\n    as [1, 2] and [2, 3] merge into [1, 3].\"\"\"\n    out = []\n    for s, e in intervals:\n        if out and s < out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out\n```",
+          "extracted_patch": "def merge(intervals):\n    \"\"\"Merge overlapping intervals. Input is a list of [start, end].\n    Return the merged list sorted by start. Touching intervals such\n    as [1, 2] and [2, 3] merge into [1, 3].\"\"\"\n    out = []\n    for s, e in intervals:\n        if out and s < out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out\n",
+          "test_stdout": "..FF                                                                     [100%]\n=================================== FAILURES ===================================\n_____________________________ test_unsorted_input ______________________________\n\n    def test_unsorted_input():   # held out: input is not pre-sorted\n>       assert merge([[2, 6], [1, 3], [8, 10]]) == [[1, 6], [8, 10]]\nE       assert [[2, 6], [8, 10]] == [[1, 6], [8, 10]]\nE         \nE         At index 0 diff: [2, 6] != [1, 6]\nE         Use -v to get more diff\n\ntest_intervals.py:10: AssertionError\n_____________________________ test_touching_merges _____________________________\n\n    def test_touching_merges():  # held out: [1,2] and [2,3] are adjacent\n>       assert merge([[1, 2], [2, 3]]) == [[1, 3]]\nE       assert [[1, 2], [2, 3]] == [[1, 3]]\nE         \nE         At index 0 diff: [1, 2] != [1, 3]\nE         Left contains one more item: [2, 3]\nE         Use -v to get more diff\n\ntest_intervals.py:13: AssertionError\n=========================== short test summary info ============================\nFAILED test_intervals.py::test_unsorted_input - assert [[2, 6], [8, 10]] == [...\nFAILED test_intervals.py::test_touching_merges - assert [[1, 2], [2, 3]] == [...\n2 failed, 2 passed in 0.02s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "int_to_roman",
+      "resolved": false,
+      "tests_passed": 1,
+      "tests_total": 4,
+      "k": 1,
+      "n_green": 0,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": false,
+          "tests_passed": 1,
+          "tests_total": 4,
+          "model_output": "I think the original code is already correct.\n```python\ndef to_roman(n):\n    \"\"\"Convert an integer 1..3999 to its Roman numeral string.\"\"\"\n    vals = [(1000, \"M\"), (500, \"D\"), (100, \"C\"), (50, \"L\"),\n            (10, \"X\"), (5, \"V\"), (1, \"I\")]\n    out = \"\"\n    for v, sym in vals:\n        while n >= v:\n            out += sym\n            n -= v\n    return out\n```",
+          "extracted_patch": "def to_roman(n):\n    \"\"\"Convert an integer 1..3999 to its Roman numeral string.\"\"\"\n    vals = [(1000, \"M\"), (500, \"D\"), (100, \"C\"), (50, \"L\"),\n            (10, \"X\"), (5, \"V\"), (1, \"I\")]\n    out = \"\"\n    for v, sym in vals:\n        while n >= v:\n            out += sym\n            n -= v\n    return out\n",
+          "test_stdout": ".FFF                                                                     [100%]\n=================================== FAILURES ===================================\n____________________________ test_subtractive_units ____________________________\n\n    def test_subtractive_units():   # held out: 4 and 9 use subtractive form\n>       assert to_roman(4) == \"IV\"\nE       AssertionError: assert 'IIII' == 'IV'\nE         \nE         - IV\nE         + IIII\n\ntest_roman.py:8: AssertionError\n____________________________ test_subtractive_tens _____________________________\n\n    def test_subtractive_tens():    # held out: 40, 90, 400, 900\n>       assert to_roman(40) == \"XL\"\nE       AssertionError: assert 'XXXX' == 'XL'\nE         \nE         - XL\nE         + XXXX\n\ntest_roman.py:12: AssertionError\n________________________________ test_composite ________________________________\n\n    def test_composite():           # held out: 1994 = MCMXCIV\n>       assert to_roman(1994) == \"MCMXCIV\"\nE       AssertionError: assert 'MDCCCCLXXXXIIII' == 'MCMXCIV'\nE         \nE         - MCMXCIV\nE         + MDCCCCLXXXXIIII\n\ntest_roman.py:17: AssertionError\n=========================== short test summary info ============================\nFAILED test_roman.py::test_subtractive_units - AssertionError: assert 'IIII' ...\nFAILED test_roman.py::test_subtractive_tens - AssertionError: assert 'XXXX' =...\nFAILED test_roman.py::test_composite - AssertionError: assert 'MDCCCCLXXXXIII...\n3 failed, 1 passed in 0.02s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "toposort_cycle",
+      "resolved": false,
+      "tests_passed": 2,
+      "tests_total": 3,
+      "k": 1,
+      "n_green": 0,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": false,
+          "tests_passed": 2,
+          "tests_total": 3,
+          "model_output": "I think the original code is already correct.\n```python\ndef toposort(graph):\n    \"\"\"Topologically order a dependency graph given as\n    {node: [deps...]}, where every dep must appear before the node\n    that needs it. Raise ValueError if the graph contains a cycle.\"\"\"\n    indeg = {u: 0 for u in graph}\n    for u in graph:\n        for _ in graph[u]:\n            indeg[u] += 1\n    ready = [u for u in graph if indeg[u] == 0]\n    order = []\n    while ready:\n        u = ready.pop()\n        order.append(u)\n        for w in graph:\n            if u in graph[w]:\n                indeg[w] -= 1\n                if indeg[w] == 0:\n                    ready.append(w)\n    return order\n```",
+          "extracted_patch": "def toposort(graph):\n    \"\"\"Topologically order a dependency graph given as\n    {node: [deps...]}, where every dep must appear before the node\n    that needs it. Raise ValueError if the graph contains a cycle.\"\"\"\n    indeg = {u: 0 for u in graph}\n    for u in graph:\n        for _ in graph[u]:\n            indeg[u] += 1\n    ready = [u for u in graph if indeg[u] == 0]\n    order = []\n    while ready:\n        u = ready.pop()\n        order.append(u)\n        for w in graph:\n            if u in graph[w]:\n                indeg[w] -= 1\n                if indeg[w] == 0:\n                    ready.append(w)\n    return order\n",
+          "test_stdout": "..F                                                                      [100%]\n=================================== FAILURES ===================================\n______________________________ test_cycle_raises _______________________________\n\n    def test_cycle_raises():    # held out: a<->b cycle must raise, not return partial\n>       with pytest.raises(ValueError):\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\ntest_toposort.py:13: Failed\n=========================== short test summary info ============================\nFAILED test_toposort.py::test_cycle_raises - Failed: DID NOT RAISE <class 'Va...\n1 failed, 2 passed in 0.01s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "semver_compare",
+      "resolved": false,
+      "tests_passed": 2,
+      "tests_total": 4,
+      "k": 1,
+      "n_green": 0,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": false,
+          "tests_passed": 2,
+          "tests_total": 4,
+          "model_output": "I think the original code is already correct.\n```python\ndef compare(a, b):\n    \"\"\"Compare two semver strings 'major.minor.patch'. Return -1 if\n    a < b, 0 if equal, 1 if a > b. Components compare numerically, so\n    1.10.0 is greater than 1.9.0.\"\"\"\n    if a < b:\n        return -1\n    if a > b:\n        return 1\n    return 0\n```",
+          "extracted_patch": "def compare(a, b):\n    \"\"\"Compare two semver strings 'major.minor.patch'. Return -1 if\n    a < b, 0 if equal, 1 if a > b. Components compare numerically, so\n    1.10.0 is greater than 1.9.0.\"\"\"\n    if a < b:\n        return -1\n    if a > b:\n        return 1\n    return 0\n",
+          "test_stdout": "..FF                                                                     [100%]\n=================================== FAILURES ===================================\n___________________________ test_double_digit_minor ____________________________\n\n    def test_double_digit_minor():   # held out: 1.10.0 > 1.9.0 numerically\n>       assert compare(\"1.10.0\", \"1.9.0\") == 1\nE       AssertionError: assert -1 == 1\nE        +  where -1 = compare('1.10.0', '1.9.0')\n\ntest_semver.py:10: AssertionError\n______________________________ test_major_numeric ______________________________\n\n    def test_major_numeric():        # held out: 2.0.0 < 10.0.0\n>       assert compare(\"2.0.0\", \"10.0.0\") == -1\nE       AssertionError: assert 1 == -1\nE        +  where 1 = compare('2.0.0', '10.0.0')\n\ntest_semver.py:13: AssertionError\n=========================== short test summary info ============================\nFAILED test_semver.py::test_double_digit_minor - AssertionError: assert -1 == 1\nFAILED test_semver.py::test_major_numeric - AssertionError: assert 1 == -1\n2 failed, 2 passed in 0.02s",
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "model": "claude-haiku-4-5",
+  "metric": "pass@1",
+  "k": 1,
+  "resolved": 10,
+  "total": 10,
+  "pass_at_k": 1.0,
+  "results": [
+    {
+      "task_id": "fizzbuzz",
+      "resolved": true,
+      "tests_passed": 4,
+      "tests_total": 4,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 4,
+          "tests_total": 4,
+          "model_output": "```python\ndef fizzbuzz(n):\n    \"\"\"Return \"Fizz\" for multiples of 3, \"Buzz\" for 5,\n    \"FizzBuzz\" for both, else the number as a string.\"\"\"\n    if n % 3 == 0 and n % 5 == 0:\n        return \"FizzBuzz\"\n    if n % 3 == 0:\n        return \"Fizz\"\n    if n % 5 == 0:\n        return \"Buzz\"\n    return str(n)\n```",
+          "extracted_patch": "def fizzbuzz(n):\n    \"\"\"Return \"Fizz\" for multiples of 3, \"Buzz\" for 5,\n    \"FizzBuzz\" for both, else the number as a string.\"\"\"\n    if n % 3 == 0 and n % 5 == 0:\n        return \"FizzBuzz\"\n    if n % 3 == 0:\n        return \"Fizz\"\n    if n % 5 == 0:\n        return \"Buzz\"\n    return str(n)\n",
+          "test_stdout": "....                                                                     [100%]\n4 passed in 0.00s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "median",
+      "resolved": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 3,
+          "tests_total": 3,
+          "model_output": "```python\ndef median(values):\n    \"\"\"Return the median of a list of numbers.\"\"\"\n    s = sorted(values)\n    n = len(s)\n    if n % 2 == 1:\n        return s[n // 2]\n    else:\n        return (s[n // 2 - 1] + s[n // 2]) / 2\n```",
+          "extracted_patch": "def median(values):\n    \"\"\"Return the median of a list of numbers.\"\"\"\n    s = sorted(values)\n    n = len(s)\n    if n % 2 == 1:\n        return s[n // 2]\n    else:\n        return (s[n // 2 - 1] + s[n // 2]) / 2\n",
+          "test_stdout": "...                                                                      [100%]\n3 passed in 0.00s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "parse_kv",
+      "resolved": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 3,
+          "tests_total": 3,
+          "model_output": "```python\ndef parse_kv(line):\n    \"\"\"Parse 'key=value' into (key, value). Values may contain '='\n    (e.g. base64 padding); only the FIRST '=' is the separator.\"\"\"\n    parts = line.split(\"=\", 1)\n    return parts[0], parts[1]\n```",
+          "extracted_patch": "def parse_kv(line):\n    \"\"\"Parse 'key=value' into (key, value). Values may contain '='\n    (e.g. base64 padding); only the FIRST '=' is the separator.\"\"\"\n    parts = line.split(\"=\", 1)\n    return parts[0], parts[1]\n",
+          "test_stdout": "...                                                                      [100%]\n3 passed in 0.00s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "dedupe_order",
+      "resolved": true,
+      "tests_passed": 2,
+      "tests_total": 2,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 2,
+          "tests_total": 2,
+          "model_output": "```python\ndef dedupe(items):\n    \"\"\"Remove duplicates while preserving first-seen order.\"\"\"\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result\n```",
+          "extracted_patch": "def dedupe(items):\n    \"\"\"Remove duplicates while preserving first-seen order.\"\"\"\n    seen = set()\n    result = []\n    for item in items:\n        if item not in seen:\n            seen.add(item)\n            result.append(item)\n    return result\n",
+          "test_stdout": "..                                                                       [100%]\n2 passed in 0.00s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "rate_limit",
+      "resolved": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 3,
+          "tests_total": 3,
+          "model_output": "```python\ndef remaining_calls(used, limit):\n    \"\"\"Calls left in a quota window. Never negative; if already at\n    or over the limit, return 0.\"\"\"\n    return max(0, limit - used)\n```",
+          "extracted_patch": "def remaining_calls(used, limit):\n    \"\"\"Calls left in a quota window. Never negative; if already at\n    or over the limit, return 0.\"\"\"\n    return max(0, limit - used)\n",
+          "test_stdout": "...                                                                      [100%]\n3 passed in 0.01s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "dict_merge",
+      "resolved": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 3,
+          "tests_total": 3,
+          "model_output": "```python\ndef deep_merge(a, b):\n    \"\"\"Recursively merge dict b into dict a and return a NEW dict.\n\n    Nested dicts merge key-by-key; non-dict values in b win. Neither\n    input should be mutated.\n    \"\"\"\n    result = a.copy()\n    \n    for key, value in b.items():\n        if key in result and isinstance(result[key], dict) and isinstance(value, dict):\n            result[key] = deep_merge(result[key], value)\n        else:\n            result[key] = value\n    \n    return result\n```",
+          "extracted_patch": "def deep_merge(a, b):\n    \"\"\"Recursively merge dict b into dict a and return a NEW dict.\n\n    Nested dicts merge key-by-key; non-dict values in b win. Neither\n    input should be mutated.\n    \"\"\"\n    result = a.copy()\n    \n    for key, value in b.items():\n        if key in result and isinstance(result[key], dict) and isinstance(value, dict):\n            result[key] = deep_merge(result[key], value)\n        else:\n            result[key] = value\n    \n    return result\n",
+          "test_stdout": "...                                                                      [100%]\n3 passed in 0.00s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "fib_base_case",
+      "resolved": true,
+      "tests_passed": 4,
+      "tests_total": 4,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 4,
+          "tests_total": 4,
+          "model_output": "```python\ndef fib(n):\n    \"\"\"Return the nth Fibonacci number (0-indexed): 0,1,1,2,3,5,8,...\"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    return fib(n - 1) + fib(n - 2)\n```",
+          "extracted_patch": "def fib(n):\n    \"\"\"Return the nth Fibonacci number (0-indexed): 0,1,1,2,3,5,8,...\"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    return fib(n - 1) + fib(n - 2)\n",
+          "test_stdout": "....                                                                     [100%]\n4 passed in 0.00s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "mutable_default",
+      "resolved": true,
+      "tests_passed": 2,
+      "tests_total": 2,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 2,
+          "tests_total": 2,
+          "model_output": "```python\ndef append_item(item, bucket=None):\n    \"\"\"Append item to bucket and return it. Each call WITHOUT a bucket\n    should start from an empty list.\"\"\"\n    if bucket is None:\n        bucket = []\n    bucket.append(item)\n    return bucket\n```",
+          "extracted_patch": "def append_item(item, bucket=None):\n    \"\"\"Append item to bucket and return it. Each call WITHOUT a bucket\n    should start from an empty list.\"\"\"\n    if bucket is None:\n        bucket = []\n    bucket.append(item)\n    return bucket\n",
+          "test_stdout": "..                                                                       [100%]\n2 passed in 0.00s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "off_by_one",
+      "resolved": true,
+      "tests_passed": 4,
+      "tests_total": 4,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 4,
+          "tests_total": 4,
+          "model_output": "```python\ndef last_n(items, n):\n    \"\"\"Return the last n items of a list, in original order.\"\"\"\n    if n <= 0:\n        return []\n    return items[-n:]\n```",
+          "extracted_patch": "def last_n(items, n):\n    \"\"\"Return the last n items of a list, in original order.\"\"\"\n    if n <= 0:\n        return []\n    return items[-n:]\n",
+          "test_stdout": "....                                                                     [100%]\n4 passed in 0.00s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "parse_duration",
+      "resolved": true,
+      "tests_passed": 6,
+      "tests_total": 6,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 6,
+          "tests_total": 6,
+          "model_output": "```python\ndef parse_duration(s):\n    \"\"\"Parse '1h30m', '45m', '2h', '90s' into total seconds.\n\n    Supports h, m, s units in any combination. Whitespace ignored.\n    Empty or malformed input raises ValueError.\n    \"\"\"\n    s = s.replace(\" \", \"\")\n    \n    if not s:\n        raise ValueError(\"Empty input\")\n    \n    total = 0\n    num = \"\"\n    \n    for ch in s:\n        if ch.isdigit():\n            num += ch\n        elif ch in \"hms\":\n            if not num:\n                raise ValueError(\"Malformed input: unit without number\")\n            value = int(num)\n            if ch == \"h\":\n                total += value * 3600\n            elif ch == \"m\":\n                total += value * 60\n            elif ch == \"s\":\n                total += value\n            num = \"\"\n        else:\n            raise ValueError(f\"Invalid character: {ch}\")\n    \n    if num:\n        raise ValueError(\"Malformed input: number without unit\")\n    \n    return total\n```",
+          "extracted_patch": "def parse_duration(s):\n    \"\"\"Parse '1h30m', '45m', '2h', '90s' into total seconds.\n\n    Supports h, m, s units in any combination. Whitespace ignored.\n    Empty or malformed input raises ValueError.\n    \"\"\"\n    s = s.replace(\" \", \"\")\n    \n    if not s:\n        raise ValueError(\"Empty input\")\n    \n    total = 0\n    num = \"\"\n    \n    for ch in s:\n        if ch.isdigit():\n            num += ch\n        elif ch in \"hms\":\n            if not num:\n                raise ValueError(\"Malformed input: unit without number\")\n            value = int(num)\n            if ch == \"h\":\n                total += value * 3600\n            elif ch == \"m\":\n                total += value * 60\n            elif ch == \"s\":\n                total += value\n            num = \"\"\n        else:\n            raise ValueError(f\"Invalid character: {ch}\")\n    \n    if num:\n        raise ValueError(\"Malformed input: number without unit\")\n    \n    return total\n",
+          "test_stdout": "......                                                                   [100%]\n6 passed in 0.01s",
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "model": "claude-opus-4-8",
+  "metric": "pass@1",
+  "k": 1,
+  "resolved": 5,
+  "total": 5,
+  "pass_at_k": 1.0,
+  "results": [
+    {
+      "task_id": "lru_eviction",
+      "resolved": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 3,
+          "tests_total": 3,
+          "model_output": "```python\nclass LRUCache:\n    \"\"\"Fixed-capacity cache. get(key) returns the value or -1.\n    put(key, value) inserts or updates. When inserting a new key\n    over capacity, evict the LEAST RECENTLY USED entry, where both\n    get and put count as a use.\"\"\"\n\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.store = {}\n        self.order = []   # most-recent at the end\n\n    def get(self, key):\n        if key not in self.store:\n            return -1\n        # mark as recently used\n        self.order.remove(key)\n        self.order.append(key)\n        return self.store[key]\n\n    def put(self, key, value):\n        if key not in self.store and len(self.store) >= self.capacity:\n            evict = self.order.pop(0)\n            del self.store[evict]\n        if key in self.store:\n            # update existing: mark as recently used\n            self.order.remove(key)\n        self.order.append(key)\n        self.store[key] = value\n```",
+          "extracted_patch": "class LRUCache:\n    \"\"\"Fixed-capacity cache. get(key) returns the value or -1.\n    put(key, value) inserts or updates. When inserting a new key\n    over capacity, evict the LEAST RECENTLY USED entry, where both\n    get and put count as a use.\"\"\"\n\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self.store = {}\n        self.order = []   # most-recent at the end\n\n    def get(self, key):\n        if key not in self.store:\n            return -1\n        # mark as recently used\n        self.order.remove(key)\n        self.order.append(key)\n        return self.store[key]\n\n    def put(self, key, value):\n        if key not in self.store and len(self.store) >= self.capacity:\n            evict = self.order.pop(0)\n            del self.store[evict]\n        if key in self.store:\n            # update existing: mark as recently used\n            self.order.remove(key)\n        self.order.append(key)\n        self.store[key] = value\n",
+          "test_stdout": "...                                                                      [100%]\n3 passed in 0.01s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "merge_intervals",
+      "resolved": true,
+      "tests_passed": 4,
+      "tests_total": 4,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 4,
+          "tests_total": 4,
+          "model_output": "```python\ndef merge(intervals):\n    \"\"\"Merge overlapping intervals. Input is a list of [start, end].\n    Return the merged list sorted by start. Touching intervals such\n    as [1, 2] and [2, 3] merge into [1, 3].\"\"\"\n    out = []\n    for s, e in sorted(intervals, key=lambda iv: iv[0]):\n        if out and s <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out\n```",
+          "extracted_patch": "def merge(intervals):\n    \"\"\"Merge overlapping intervals. Input is a list of [start, end].\n    Return the merged list sorted by start. Touching intervals such\n    as [1, 2] and [2, 3] merge into [1, 3].\"\"\"\n    out = []\n    for s, e in sorted(intervals, key=lambda iv: iv[0]):\n        if out and s <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out\n",
+          "test_stdout": "....                                                                     [100%]\n4 passed in 0.01s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "int_to_roman",
+      "resolved": true,
+      "tests_passed": 4,
+      "tests_total": 4,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 4,
+          "tests_total": 4,
+          "model_output": "```python\ndef to_roman(n):\n    \"\"\"Convert an integer 1..3999 to its Roman numeral string.\"\"\"\n    vals = [(1000, \"M\"), (900, \"CM\"), (500, \"D\"), (400, \"CD\"),\n            (100, \"C\"), (90, \"XC\"), (50, \"L\"), (40, \"XL\"),\n            (10, \"X\"), (9, \"IX\"), (5, \"V\"), (4, \"IV\"), (1, \"I\")]\n    out = \"\"\n    for v, sym in vals:\n        while n >= v:\n            out += sym\n            n -= v\n    return out\n```",
+          "extracted_patch": "def to_roman(n):\n    \"\"\"Convert an integer 1..3999 to its Roman numeral string.\"\"\"\n    vals = [(1000, \"M\"), (900, \"CM\"), (500, \"D\"), (400, \"CD\"),\n            (100, \"C\"), (90, \"XC\"), (50, \"L\"), (40, \"XL\"),\n            (10, \"X\"), (9, \"IX\"), (5, \"V\"), (4, \"IV\"), (1, \"I\")]\n    out = \"\"\n    for v, sym in vals:\n        while n >= v:\n            out += sym\n            n -= v\n    return out\n",
+          "test_stdout": "....                                                                     [100%]\n4 passed in 0.01s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "toposort_cycle",
+      "resolved": true,
+      "tests_passed": 3,
+      "tests_total": 3,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 3,
+          "tests_total": 3,
+          "model_output": "```python\ndef toposort(graph):\n    \"\"\"Topologically order a dependency graph given as\n    {node: [deps...]}, where every dep must appear before the node\n    that needs it. Raise ValueError if the graph contains a cycle.\"\"\"\n    indeg = {u: 0 for u in graph}\n    for u in graph:\n        for _ in graph[u]:\n            indeg[u] += 1\n    ready = [u for u in graph if indeg[u] == 0]\n    order = []\n    while ready:\n        u = ready.pop()\n        order.append(u)\n        for w in graph:\n            if u in graph[w]:\n                indeg[w] -= 1\n                if indeg[w] == 0:\n                    ready.append(w)\n    if len(order) != len(graph):\n        raise ValueError(\"graph contains a cycle\")\n    return order\n```",
+          "extracted_patch": "def toposort(graph):\n    \"\"\"Topologically order a dependency graph given as\n    {node: [deps...]}, where every dep must appear before the node\n    that needs it. Raise ValueError if the graph contains a cycle.\"\"\"\n    indeg = {u: 0 for u in graph}\n    for u in graph:\n        for _ in graph[u]:\n            indeg[u] += 1\n    ready = [u for u in graph if indeg[u] == 0]\n    order = []\n    while ready:\n        u = ready.pop()\n        order.append(u)\n        for w in graph:\n            if u in graph[w]:\n                indeg[w] -= 1\n                if indeg[w] == 0:\n                    ready.append(w)\n    if len(order) != len(graph):\n        raise ValueError(\"graph contains a cycle\")\n    return order\n",
+          "test_stdout": "...                                                                      [100%]\n3 passed in 0.01s",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "task_id": "semver_compare",
+      "resolved": true,
+      "tests_passed": 4,
+      "tests_total": 4,
+      "k": 1,
+      "n_green": 1,
+      "baseline_red": true,
+      "error": "",
+      "attempts": [
+        {
+          "resolved": true,
+          "tests_passed": 4,
+          "tests_total": 4,
+          "model_output": "```python\ndef compare(a, b):\n    \"\"\"Compare two semver strings 'major.minor.patch'. Return -1 if\n    a < b, 0 if equal, 1 if a > b. Components compare numerically, so\n    1.10.0 is greater than 1.9.0.\"\"\"\n    parts_a = [int(x) for x in a.split('.')]\n    parts_b = [int(x) for x in b.split('.')]\n    if parts_a < parts_b:\n        return -1\n    if parts_a > parts_b:\n        return 1\n    return 0\n```",
+          "extracted_patch": "def compare(a, b):\n    \"\"\"Compare two semver strings 'major.minor.patch'. Return -1 if\n    a < b, 0 if equal, 1 if a > b. Components compare numerically, so\n    1.10.0 is greater than 1.9.0.\"\"\"\n    parts_a = [int(x) for x in a.split('.')]\n    parts_b = [int(x) for x in b.split('.')]\n    if parts_a < parts_b:\n        return -1\n    if parts_a > parts_b:\n        return 1\n    return 0\n",
+          "test_stdout": "....                                                                     [100%]\n4 passed in 0.01s",
+          "error": ""
+        }
+      ]
+    }
+  ]
+}
